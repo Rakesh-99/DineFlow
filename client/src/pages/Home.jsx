@@ -4,10 +4,10 @@ import HeroContents from "@/components/HeroContents"
 import RestaurantNotFound from "@/components/RestaurantNotFound"
 import UserRestaurant from "@/components/UserRestaurants"
 import { useSelector } from "react-redux"
-
+import useGetCurrentLocation from "@/hooks/useGetCurrentLocation"
 
 const Home = () => {
-
+  useGetCurrentLocation();
   const { userCityBasedRestaurants } = useSelector((state) => state.currentOwnerRestaurants);
 
 
