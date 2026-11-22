@@ -1,262 +1,119 @@
-<div align="center">
+# DineFlow
 
-# 🍽️ DineFlow
+A restaurant management and food delivery platform built with the MERN stack. DineFlow connects customers, restaurant owners, and delivery agents, and covers the full order lifecycle from menu management to live delivery tracking.
 
-**A full-stack restaurant management and food delivery platform built with the MERN stack.**
+> **Status:** under active development. Features and APIs may change.
 
-Connecting customers, restaurant owners, and delivery agents through one seamless ordering and delivery experience.
-
-![Status](https://img.shields.io/badge/status-under%20active%20development-orange)
-![License](https://img.shields.io/badge/license-MIT-blue)
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Redux](https://img.shields.io/badge/Redux_Toolkit-764ABC?logo=redux&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?logo=shadcnui&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-</div>
+## Screenshots
 
----
+| Sign up | Login |
+| :---: | :---: |
+| <img src="client/src/assets/auth/signup.png" alt="Sign up page" width="400"> | <img src="client/src/assets/auth/login.png" alt="Login page" width="400"> |
 
-## 📑 Table of Contents
+| Restaurants near the user | User profile |
+| :---: | :---: |
+| <img src="client/src/assets/user/cityBasedRestaurant.png" alt="Home page with nearby restaurants" width="400"> | <img src="client/src/assets/user/profile/profile1_dark.png" alt="User profile" width="400"> |
 
-- [Overview](#-overview)
-- [Highlights](#-highlights)
-- [Screenshots](#-screenshots)
-- [Features by Role](#-features-by-role)
-- [Tech Stack](#-tech-stack)
-- [Architecture](#-architecture)
-- [Security](#-security)
-- [Getting Started](#-getting-started)
-- [Environment Variables](#-environment-variables)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Author](#-author)
+| Restaurant listing | Menu management |
+| :---: | :---: |
+| <img src="client/src/assets/restaurntOwner/restaurant_listing.png" alt="Restaurant listing" width="400"> | <img src="client/src/assets/restaurntOwner/createOrUpdateMneu.png" alt="Menu management" width="400"> |
 
----
+## Features
 
-## 📖 Overview
+**Customers**
 
-DineFlow covers the full lifecycle of a food order, from restaurant onboarding and menu management to order fulfillment and live delivery tracking.
+- Sign up and log in with email/password, Google, or GitHub, with email OTP verification. *(Completed)* ✅
+- Discover restaurants near the current location. *(Completed)* ✅
+- Browse menus, add items to a cart, and place orders. *(In Progress)* 🚧
+- Pay online with Razorpay. *(Pending)* ⏳ 
+- Track order status and delivery in real time. *(Pending)* ⏳
+- View order history and manage the profile. *(Partially Completed)* ✅
 
-The platform supports three user roles: **Customer**, **Restaurant Owner**, and **Delivery Agent**. It offers secure authentication, location-based restaurant discovery, online payments, and real-time order status updates.
+**Restaurant owners**
 
-> 🚧 **Project status:** under active development. More screenshots and demo videos will be added soon.
+- Create and manage restaurants, details, and images. *(Completed)* ✅ 
+- Create, update, and delete menu items. *(Completed)* ✅
+- Accept or reject incoming orders and update their status. *(Pending)* ⏳ 
 
----
+**Delivery agents**
 
-## ✨ Highlights
+- Accept or reject delivery requests. *(Pending)* ⏳  
+- View and manage assigned deliveries, and update delivery status. *(Pending)* ⏳ 
 
-- 👥 Multi-role authentication with Role-Based Access Control (RBAC)
-- 🏪 Dedicated dashboards for restaurant owners and delivery agents
-- 📍 Location-based restaurant discovery
-- 🛵 Real-time order tracking and live delivery tracking on maps
-- 💳 Razorpay payment integration
-- 🔐 JWT authentication with Google, GitHub, and email/password login
-- ✉️ OTP verification for signup and password reset
-- ☁️ Cloudinary for media storage
-- ⚡ Route-level lazy loading and code splitting
-- 🧰 Redux Toolkit for state management and centralized custom error handling
-
----
-
-## 📸 Screenshots
-
-### Authentication
-
-<table>
-  <tr>
-    <td align="center"><b>Sign Up</b></td>
-    <td align="center"><b>Login</b></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/auth/signup.png" alt="Signup" /></td>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/auth/login.png" alt="Login" /></td>
-  </tr>
-</table>
-
-### Customer
-
-<table>
-  <tr>
-    <td align="center"><b>Home: restaurants found in city</b></td>
-    <td align="center"><b>Home: no restaurants in city</b></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/user/cityBasedRestaurant.png" alt="Home page with nearby restaurants" /></td>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/user/restaurantNotFound.png" alt="Home page when no restaurant is found" /></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Profile (Light)</b></td>
-    <td align="center"><b>Profile Details (Light)</b></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/user/profile/profile1_light.png" alt="User profile, light theme" /></td>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/user/profile/profile2_light.png" alt="User profile details, light theme" /></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Profile (Dark)</b></td>
-    <td align="center"><b>Profile Details (Dark)</b></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/user/profile/profile1_dark.png" alt="User profile, dark theme" /></td>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/user/profile/profile2_dark.png" alt="User profile details, dark theme" /></td>
-  </tr>
-</table>
-
-### Restaurant Owner Dashboard
-
-<table>
-  <tr>
-    <td align="center"><b>Restaurant Listing</b></td>
-    <td align="center"><b>Create / Update Restaurant</b></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/restaurntOwner/restaurant_listing.png" alt="Restaurant listing" /></td>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/restaurntOwner/createOrEdit_restaurant.png" alt="Create or edit restaurant" /></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Restaurant Details (Dark)</b></td>
-    <td align="center"><b>Restaurant Details (Light)</b></td>
-  </tr>
-  <tr>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/restaurntOwner/restaurant_details.png" alt="Restaurant details, dark theme" /></td>
-    <td><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/restaurntOwner/restaurantDetails_light.png" alt="Restaurant details, light theme" /></td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2"><b>Menu Management</b></td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="https://raw.githubusercontent.com/Rakesh-99/dineflow/main/client/src/assets/restaurntOwner/createOrUpdateMneu.png" alt="Create or update menu" /></td>
-  </tr>
-</table>
-
----
-
-## 🧑‍🤝‍🧑 Features by Role
-
-### 🙋 Customer
-
-- Register and log in (email/password, Google, GitHub) with email OTP verification
-- Browse nearby restaurants based on current location
-- Explore restaurant menus and dishes
-- Add items to cart and place orders
-- Pay online with Razorpay
-- Receive order status updates and track delivery live
-- View order history and manage profile
-- Responsive experience across devices
-
-### 🏪 Restaurant Owner
-
-- Dedicated restaurant dashboard
-- Register and list restaurants, manage details, upload images
-- Create, update, and delete dishes and menu items
-- Receive new order notifications, then accept or reject orders
-- Update order status and monitor restaurant activity
-
-**Order workflow**
+Orders move through these stages:
 
 ```text
-Order Received → Order Accepted → Preparing Food → Ready For Pickup → Out For Delivery → Delivered
+Received -> Accepted -> Preparing -> Ready for pickup -> Out for delivery -> Delivered
 ```
 
-### 🛵 Delivery Agent
+## Tech Stack
 
-- Dedicated delivery dashboard
-- Receive delivery requests, then accept or reject them
-- View assigned deliveries and manage active ones
-- Update delivery status and track delivery locations
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, Redux Toolkit, React Router, Tailwind CSS, shadcn/ui |
+| Backend | Node.js, Express, MongoDB |
+| Auth | JWT (cookie-based), bcrypt, Firebase Authentication, Google and GitHub OAuth |
+| Payments | Razorpay |
+| Media | Cloudinary |
+| Location | Browser Geolocation API |
 
----
+## Project Structure
 
-## 🛠️ Tech Stack
+```text
+dineflow/
+├── client/   # React frontend
+└── server/   # Express API
+```
 
-| Layer | Technologies |
-|-------|--------------|
-| **Frontend** | React.js, Redux Toolkit, React Router, Tailwind CSS, Shadcn UI |
-| **Backend** | Node.js, Express.js, MongoDB |
-| **Authentication** | JWT, bcrypt, Firebase Authentication, Google OAuth, GitHub OAuth |
-| **Payments** | Razorpay |
-| **Media Storage** | Cloudinary |
-| **Maps & Location** | Geolocation API |
+The backend follows an MVC layout with centralized error handling, authentication and authorization middleware, and role-based access control. The frontend uses a feature-based folder structure, protected routes, and route-level code splitting.
 
----
-
-## 🏗️ Architecture
-
-**Backend**
-
-- RESTful API design with MVC architecture
-- Centralized error handling
-- Authentication and authorization middleware
-- Role-Based Access Control
-- Secure data validation
-
-**Frontend**
-
-- Component-based design with reusable UI components
-- Feature-based folder structure
-- Redux Toolkit for global state
-- Protected routes
-- Lazy loading and code splitting
-
----
-
-## 🔐 Security
-
-- JWT authentication with secure, cookie-based sessions
-- Role-Based Access Control and protected routes
-- Authentication and authorization middleware
-- Password hashing with bcrypt
-- OTP hashing and verification
-- Custom error handling system
-
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) and npm
-- A MongoDB database (local or Atlas)
-- Accounts and keys for Cloudinary, Razorpay, and Firebase
+- Node.js and npm
+- A MongoDB instance (local or Atlas)
+- Cloudinary, Razorpay, and Firebase accounts
 
-### 1. Clone the repository
+### Installation
 
 ```bash
 git clone https://github.com/Rakesh-99/dineflow.git
 cd dineflow
 ```
 
-### 2. Set up the backend
+Create the `.env` files described below, then start each app in its own terminal.
 
 ```bash
+# Backend
 cd server
 npm install
 npm run dev
 ```
 
-### 3. Set up the frontend
-
 ```bash
+# Frontend
 cd client
 npm install
 npm run dev
 ```
 
-> Create the `.env` files described below before starting each app.
+### Environment variables
 
----
-
-## 🔑 Environment Variables
-
-<details>
-<summary><b>Backend</b> — <code>server/.env</code></summary>
+`server/.env`
 
 ```env
 PORT=
 NODE_ENV=
-
 DB_URI=
 
 USER_APP_USER=
@@ -264,58 +121,35 @@ USER_APP_PASSWORD=
 
 JWT_TOKEN=
 
+CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
-CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_URL=
 
 RAZORPAY_KEY_ID=
 RAZORPAY_SECRET=
 ```
 
-</details>
-
-<details>
-<summary><b>Frontend</b> — <code>client/.env</code></summary>
+`client/.env`
 
 ```env
 VITE_BACKEND_AUTH_API_URL=
 VITE_BACKEND_USER_API_URL=
-VITE_FIREBASE_API_KEY=
+VITE_BACKEND_SHOP_API_URL=
+VITE_BACKEND_ITEM_API_URL=
+VITE_BACKEND_CATEGORY_API_URL=
 VITE_LOCATION_API_KEY=
+VITE_FIREBASE_API_KEY=
 ```
 
-</details>
+## Contributions
 
----
+This project is public for reference and is not accepting external contributions or pull requests.
 
-## 🤝 Contributing
+## License
 
-Contributions, suggestions, and feedback are welcome.
+Released under the [MIT License](LICENSE).
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/your-feature`)
-3. Commit your changes
-4. Push to your branch
-5. Open a Pull Request
+## Author
 
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-## 👤 Author
-
-**Rakesh Kumar Parida**
-[GitHub](https://github.com/Rakesh-99)
-
----
-
-<div align="center">
-
-⭐ If you found this project useful, consider giving it a star on GitHub.
-
-</div>
+Rakesh Kumar Parida ([@Rakesh-99](https://github.com/Rakesh-99))
