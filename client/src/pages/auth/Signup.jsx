@@ -5,8 +5,8 @@ import { Tabs, TabsList, TabsTrigger } from "../../components/ui/tabs"
 import { Button } from "../../components/ui/button";
 import { useState } from "react";
 import {toast} from 'sonner';
-const URL = import.meta.env.VITE_BACKEND_AUTH_API_URL; 
-import axios from 'axios'; 
+const URL = import.meta.env.VITE_BACKEND_AUTH_API_URL;
+import axios from 'axios';
 import {FcGoogle } from 'react-icons/fc'
 import {FaGithub} from 'react-icons/fa';
 import { GithubAuthProvider, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
@@ -20,18 +20,18 @@ import { setCurrentUser } from "../../redux/features/currentUser.slice";
 
 const Signup = ({setShowEmailVerifyComp, setUserSignupEmail }) => {
 
-  const [loading, setLoading] = useState(false); 
+  const [loading, setLoading] = useState(false);
   const [userData, setUserData] = useState({
     fullname : '',
     email : '',
     contact : '',
     password : '',
     role : ''
-  }); 
-  const {theme} = useSelector((state)=> state.themeSlice); 
-  const isDark = theme === 'dark'; 
+  });
+  const {theme} = useSelector((state)=> state.themeSlice);
+  const isDark = theme === 'dark';
   const [passwordVisibility, setPasswordVisibility] = useState(false);
-  const dispatch = useDispatch() ; 
+  const dispatch = useDispatch() ;
 
   const inputChangeHandler = (e) => {
     const {name, value} = e.target;
@@ -45,14 +45,14 @@ const Signup = ({setShowEmailVerifyComp, setUserSignupEmail }) => {
  setUserData((userData)=>({
     ...userData,
     role : value
- }))  
+ }))
   }
 
   const userDataSubmitHandler = (e) => {
-    e.preventDefault() ; 
+    e.preventDefault() ;
 
-      if(validateForm(userData)){ 
-         signupUserApiCall(userData); 
+      if(validateForm(userData)){
+         signupUserApiCall(userData);
          setUserSignupEmail(userData.email)
       }
   }
@@ -60,17 +60,17 @@ const Signup = ({setShowEmailVerifyComp, setUserSignupEmail }) => {
   const signupUserApiCall = async(userData) => {
     try {
 
-      setLoading(true); 
-      const {data} = await axios.post(`${URL}/sign-up` , userData); 
-      const apiResponse = data ; 
+      setLoading(true);
+      const {data} = await axios.post(`${URL}/sign-up` , userData);
+      const apiResponse = data ;
 
-      if(apiResponse.success){ 
-        setLoading(false); 
+      if(apiResponse.success){
+        setLoading(false);
        toast.success(apiResponse.message);
        setShowEmailVerifyComp(true);
-      }      
+      }
     } catch (error) {
-      setLoading(false); 
+      setLoading(false);
       toast.error(error?.response?.data.message);
       console.log("Ther error is -> ", error.response);
     }
@@ -79,94 +79,82 @@ const Signup = ({setShowEmailVerifyComp, setUserSignupEmail }) => {
   const validateForm = (userData) => {
 
     const regEx = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    
-    if(!userData.fullname || userData.fullname.length < 2) { 
+
+    if(!userData.fullname || userData.fullname.length < 2) {
       toast.warning('Fullname can not be less than 2 char.')
-      return false; 
-    }else if(!regEx.test(userData.email)){ 
+      return false;
+    }else if(!regEx.test(userData.email)){
       toast.warning('Please enter a valid email address.')
-      return false ; 
+      return false ;
     }else if(!userData.contact){
       toast.warning('Contact no. is required.');
-      return false ; 
-    }else if(!/^\d{10}$/.test(userData.contact.trim())) { 
+      return false ;
+    }else if(!/^\d{10}$/.test(userData.contact.trim())) {
       toast.warning('Invalid contact no.')
-      return false ; 
-    }else if(!userData.role) { 
+      return false ;
+    }else if(!userData.role) {
       toast.warning('Please select a role to continue.')
-      return false ; 
+      return false ;
     }else if(!userData.password || userData.password.length < 6){
       toast.warning('Password should contain at least 6 char ')
-      return false; 
-    }else if(userData.password.length >= 25 ) { 
+      return false;
+    }else if(userData.password.length >= 25 ) {
       toast.warning('Password can not exceed the length of 25 char')
-      return false; 
+      return false;
     }
     return true;
   }
 
 
-// github authentication : 
-  const githubAuthenticationHandler = async() => { 
-      try {
-        const provider = new GithubAuthProvider() ; 
-        const apiResponse = await signInWithPopup(auth, provider);
-        console.log('The response --> ', apiResponse);
-        
-      } catch (error) {
-        console.log("An error occurred when login with Github -> ", error);
-      }
-  }; 
-
-  // google authentication : 
+  // google authentication :
   const googleAuthenticationHandler = async() => {
     try {
       if(!userData.role) {
-      toast.error("Please select a role to continue");  
-      return false ; 
-      }else if(!userData.contact) { 
+      toast.error("Please select a role to continue");
+      return false ;
+      }else if(!userData.contact) {
         toast.error('Please enter your contact no')
         return false;
       }
       else{
-      const provider = new GoogleAuthProvider(); 
-      const apiResponse = await signInWithPopup(auth, provider); 
-   
-      
-      const {displayName : fullname , email, photoURL } = apiResponse.user; 
-      const avatar  = apiResponse._tokenResponse; 
+      const provider = new GoogleAuthProvider();
+      const apiResponse = await signInWithPopup(auth, provider);
 
-  
-        // here I am preparing the body for google auth : 
-        const data = { 
-          fullname , 
-          avatar : avatar?.photoURL, 
-          email, 
-          photoURL, 
-          role : userData.role, 
+
+      const {displayName : fullname , email, photoURL } = apiResponse.user;
+      const avatar  = apiResponse._tokenResponse;
+
+
+        // here I am preparing the body for google auth :
+        const data = {
+          fullname ,
+          avatar : avatar?.photoURL,
+          email,
+          photoURL,
+          role : userData.role,
         }
-        // Api call : 
-         const response = await googleAuthApiCall(data) ; 
-         if(response.user) { 
-          dispatch(setCurrentUser(response.user)); 
+        // Api call :
+         const response = await googleAuthApiCall(data) ;
+         if(response.user) {
+          dispatch(setCurrentUser(response.user));
          }
       }
     } catch (error) {
       console.log('An error occurred while login using google -> ', error);
-      return false; 
+      return false;
     }
   }
 
-  // firebase google auth api call :  
+  // firebase google auth api call :
   const googleAuthApiCall = async(userData) => {
     try {
       const {data} = await axios.post(`${URL}/google-auth`, userData, {
         withCredentials: true
-      }); 
+      });
       const response = data
       if(response.success){
-        toast.success(response.message);  
-        return response;    
+        toast.success(response.message);
+        return response;
       }
     } catch (error) {
       console.log(error.response.data.message);
@@ -221,36 +209,31 @@ const Signup = ({setShowEmailVerifyComp, setUserSignupEmail }) => {
 
                       <TabsTrigger className={`text-xs rounded hover:text-orange-500 ${isDark ? 'text-zinc-300': 'text-zinc-500'}`} name='delivery_agent' value="delivery_agent">
                         <Bike />
-                      <span className="text-xs">Delivery Agent</span>  
+                      <span className="text-xs">Delivery Agent</span>
                       </TabsTrigger>
                     </TabsList>
                   </Tabs>
               </div>
-              <Button  
-              type='submit' 
+              <Button
+              type='submit'
               disabled= {loading}
-              className='bg-customOrange rounded w-full py-5'>{loading ? 
+              className='border-customOrange bg-transparent text-black hover:bg-customOrange hover:text-white rounded w-full py-4.5'>{loading ?
               <div className="flex items-center gap-3">
                 <Loader className="animate-spin"/>
                 <span>Loading ..</span>
               </div>
               : 'Create an account'}</Button>
 
-              <p className="text-center my-1">OR</p>
+              <p className="text-center text-xs my-1">OR</p>
 
 
               <div className="w-full flex justify-center gap-2">
-                        <Button type="button" onClick={googleAuthenticationHandler} className='bg-[#f5f5f7] border-gray-200 cursor-pointer rounded py-4 text-gray-700'>
+                        <Button type="button" onClick={googleAuthenticationHandler} className='bg-[#f5f5f7] w-full border-gray-200 cursor-pointer rounded py-4.5 text-gray-700'>
                           <span><FcGoogle/></span>
                           <p className="text-xs">Google</p>
                         </Button>
-
-                        <Button onClick={githubAuthenticationHandler} type="button" className='bg-[#f5f5f7]  py-4 cursor-pointer border-gray-200 rounded'>
-                          <span><FaGithub color="#000"/></span>
-                          <p className="text-xs text-gray-700">Github</p>
-                        </Button>
               </div>
-          
+
             </form>
         </div>
     </>
