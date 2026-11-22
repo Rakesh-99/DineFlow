@@ -17,7 +17,10 @@ import { setSampleRestaurants } from "@/redux/features/currentOwnerRestaurants.s
 import { useDispatch, useSelector } from "react-redux";
 import RestaurantListings from "./RestaurantListings";
 import CategorySlider from "./CategorySlider";
+import useGetFoodCategory from "@/hooks/useGetFoodAndCategory";
+
 const RestaurantNotFound = () => {
+  useGetFoodCategory();
   const [loadDummyRes, setLoadDummyRes] = useState(false);
   const { theme } = useSelector((state) => state.themeSlice);
   const isDark = theme === "dark";
@@ -85,19 +88,23 @@ const RestaurantNotFound = () => {
           </Button>
 
           {/* show popup :  */}
-          <AlertDialog open={loadDummyRes} >
+          <AlertDialog open={loadDummyRes}>
             <AlertDialogTrigger
               render={<Button variant="outline">Show Dialog</Button>}
             />
-            <AlertDialogContent className={`border ${isDark ? 'bg-zinc-800 border-zinc-600 text-zinc-200' : 'border-zinc-200 bg-zinc-100 text-zinc-700'} `}>
+            <AlertDialogContent
+              className={`border ${isDark ? "bg-zinc-800 border-zinc-600 text-zinc-200" : "border-zinc-200 bg-zinc-100 text-zinc-700"} `}
+            >
               <AlertDialogHeader>
                 <AlertDialogTitle className={"text-xs"}>
                   Should we proceed with sample Restaurants ?{" "}
                 </AlertDialogTitle>
               </AlertDialogHeader>
-              <AlertDialogFooter className={`${isDark ? 'bg-zinc-800 text-zinc-200' : 'bg-zinc-100 text-zinc-700'} `}>
+              <AlertDialogFooter
+                className={`${isDark ? "bg-zinc-800 text-zinc-200" : "bg-zinc-100 text-zinc-700"} `}
+              >
                 <AlertDialogCancel
-                  className={`cursor-pointer text-xs! rounded! ${isDark ? 'bg-zinc-800 border-zinc-600 text-zinc-200' : 'border-zinc-200 bg-zinc-100 text-zinc-700'}`}
+                  className={`cursor-pointer text-xs! rounded! ${isDark ? "bg-zinc-800 border-zinc-600 text-zinc-200" : "border-zinc-200 bg-zinc-100 text-zinc-700"}`}
                   onClick={() => dummyResHandler(false)}
                 >
                   Cancel

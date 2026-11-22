@@ -3,8 +3,12 @@ import { useRef } from "react";
 import { useSelector } from "react-redux";
 import { Label } from "./ui/label";
 import { NavLink } from "react-router";
+import useGetFoodCategory from "@/hooks/useGetFoodAndCategory";
+
+
 
 const CategorySlider = () => {
+  useGetFoodCategory();
   const { theme } = useSelector((state) => state.themeSlice);
   const { categories } = useSelector((state) => state.categorySlice);
   let isDark = theme === "dark";

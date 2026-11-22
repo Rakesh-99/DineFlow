@@ -4,8 +4,6 @@ import Layout from "./Layouts/Layout";
 import useGetCurrentUser from "./hooks/useGetCurrentUser";
 import ProtectedRoutes from "./routes/ProtectedRoutes";
 import RestaurantOwnerRoutes from "./routes/RestaurantOwnerRoutes";
-import useGetFoodCategory from "./hooks/useGetFoodAndCategory";
-import useGetCityBasedRestaurants from "./hooks/useGetCityBaseRestaurants";
 
 // lazy loading and code splitting :
 const Account = lazy(() => import("./pages/auth/Account"));
@@ -188,8 +186,7 @@ const routers = createBrowserRouter([
 const App = () => {
   // custom hooks :
   useGetCurrentUser();
-  useGetCityBasedRestaurants();
-  useGetFoodCategory();
+
 
   return (
     <>
