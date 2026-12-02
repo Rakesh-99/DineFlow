@@ -5,6 +5,9 @@ import useGetCurrentUser from "./hooks/useGetCurrentUser";
 import ProtectedRoutes from "./routes/ProtectedRoutes";
 import RestaurantOwnerRoutes from "./routes/RestaurantOwnerRoutes";
 
+
+
+
 // lazy loading and code splitting :
 const Account = lazy(() => import("./pages/auth/Account"));
 const GuestRoutes = lazy(() => import("./routes/GuestRoutes"));
@@ -14,6 +17,9 @@ const UserRestaurantDetails = lazy(
 );
 const Profile = lazy(() => import("@/pages/Profile"));
 const CategoryResult = lazy(() => import("@/pages/CategoryResult"));
+const HowItWorks = lazy(()=> import("@/pages/HowItWorks"));
+const About = lazy(()=> import("@/pages/About"));
+const Contact = lazy(()=> import("@/pages/Contact"));
 // Restaurant owner routes :
 const RestaurantMenu = lazy(() => import("@/pages/RestaurantMenu"));
 const Settings = lazy(() => import("@/pages/Settings"));
@@ -179,6 +185,30 @@ const routers = createBrowserRouter([
           </Suspense>
         ),
       },
+      {
+        path : "how-it-works",
+        element : (
+          <Suspense fallback={<>Loading ..</> }>
+              <HowItWorks/>
+          </Suspense>
+        )
+      },
+      {
+        path : "about",
+        element : (
+          <Suspense>
+            <About/>
+          </Suspense>
+        )
+      },
+      {
+        path : 'contact',
+        element: (
+          <Suspense fallback={ <>Contact ..</> } >
+            <Contact/>
+          </Suspense>
+        )
+      }
     ],
   },
 ]);

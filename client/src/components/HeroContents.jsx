@@ -3,8 +3,8 @@ import { useSelector } from "react-redux";
 
 const HeroContents = () => {
 
-  const {theme} = useSelector((state) => state.themeSlice); 
-  const isDark = theme === "dark" ;  
+  const {theme} = useSelector((state) => state.themeSlice);
+  const isDark = theme === "dark" ;
   return (
     <>
       <div className="mt-20">
@@ -12,7 +12,7 @@ const HeroContents = () => {
         <div className="flex items-center justify-center mb-10 gap-1">
           <TriangleAlert size={16} color="orange"/>
           <p className="text-xs text-orange-300">
-            This project is under development !
+            This project is under development, so some features may not work.
           </p>
         </div>
 

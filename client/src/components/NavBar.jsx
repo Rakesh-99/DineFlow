@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from "react-redux";
-import { ShoppingCart } from "lucide-react";
+import { Menu, ShoppingCart, X } from "lucide-react";
 import { clearTheme, switchTheme } from "../redux/features/theme.slice";
 import { useState } from "react";
 import { Button } from "./ui/button";
@@ -24,7 +24,7 @@ import {
   AlertDialogTrigger,
 } from "../components/ui/alert-dialog";
 import { toast } from "sonner";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { RiLogoutCircleRLine } from "react-icons/ri";
 import {
   DropdownMenu,
@@ -40,6 +40,8 @@ import {
 } from "../components/ui/dropdown-menu";
 import { TiWeatherSunny } from "react-icons/ti";
 import { BsMoonStars } from "react-icons/bs";
+import { Sheet, SheetContent, SheetFooter } from "@/components/ui/sheet";
+import { customNavLinks } from "@/constants/nav";
 
 const NavBar = () => {
   const dispatch = useDispatch();
@@ -47,8 +49,9 @@ const NavBar = () => {
   const { userData } = useSelector((state) => state.currentuserSlice);
 
   const isDark = theme === "dark";
-  
+
   const [isLogoutBtnClicked, setIsLogoutBtnClick] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const themeChangeHandle = (themePreferences) => {
     dispatch(switchTheme(themePreferences));
@@ -87,11 +90,11 @@ const NavBar = () => {
 
   return (
     <>
-      <div
+      <nav
         className={`md:px-5 px-1 border-b ${isDark ? "border-zinc-700" : "border-zinc-50"}`}
       >
         {userData ? (
-          // normal navbar :
+          //  navbar for user, delivery-agent, and restaurant owner :
           <div className="h-20 relative flex items-center justify-evenly w-full ">
             {/* left section logo :  */}
             <div className="flex items-center gap-3">
@@ -152,7 +155,9 @@ const NavBar = () => {
                           <Link to="/about-profile-info">Profile</Link>
                         )}
                       </DropdownMenuItem>
-                      <DropdownMenuItem  className={`rounded-md px-5 cursor-pointer ${isDark ? "hover:bg-zinc-700!   mb-1 hover:text-zinc-200! " : "hover:bg-gray-100!"}`}>
+                      <DropdownMenuItem
+                        className={`rounded-md px-5 cursor-pointer ${isDark ? "hover:bg-zinc-700!   mb-1 hover:text-zinc-200! " : "hover:bg-gray-100!"}`}
+                      >
                         Orders
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
@@ -160,7 +165,9 @@ const NavBar = () => {
                     <DropdownMenuSeparator />
 
                     <DropdownMenuSub>
-                      <DropdownMenuSubTrigger  className={`rounded-md px-5 cursor-pointer ${isDark ? "hover:bg-zinc-700!   mb-1 hover:text-zinc-200! " : "hover:bg-gray-100!"}`}>
+                      <DropdownMenuSubTrigger
+                        className={`rounded-md px-5 cursor-pointer ${isDark ? "hover:bg-zinc-700!   mb-1 hover:text-zinc-200! " : "hover:bg-gray-100!"}`}
+                      >
                         Appearance
                       </DropdownMenuSubTrigger>
 
@@ -184,7 +191,7 @@ const NavBar = () => {
                     </DropdownMenuSub>
                     <DropdownMenuItem
                       onClick={() => setIsLogoutBtnClick(true)}
-                       className={`rounded-md px-5 cursor-pointer text-red-500! ${isDark ? "hover:bg-zinc-700!   mb-1  " : "hover:bg-gray-100!"}`}
+                      className={`rounded-md px-5 cursor-pointer text-red-500! ${isDark ? "hover:bg-zinc-700!   mb-1  " : "hover:bg-gray-100!"}`}
                     >
                       Logout
                     </DropdownMenuItem>
@@ -198,25 +205,44 @@ const NavBar = () => {
             </div>
           </div>
         ) : (
-          // Navbavr for account page
+          // Navbavr for account page :
           <div
-            className={`w-full py-2 ${theme === "dark" ? "bg-zinc-800 text-zinc-300" : "bg-white text-zinc-800"}`}
+            className={`w-full px-2 md:px-5 flex items-center justify-between py-2 ${theme === "dark" ? "bg-zinc-800 text-zinc-300" : "bg-white text-zinc-800"}`}
           >
-            <div className="flex items-center gap-2">
-              <div className="h-3 w-3 rounded-full bg-customOrange" />
+            <div className="">
+              <div className="flex items-center gap-2">
+                <div className="h-3 w-3 rounded-full bg-customOrange" />
 
-              <h1 className="font-outfit text-2xl font-black tracking-tight">
-                <span className="text-customOrange">Dine</span>
-                <span>Flow</span>
-              </h1>
+                <NavLink
+                  to={"/account"}
+                  className="font-outfit text-2xl font-black tracking-tight"
+                >
+                  <span className="text-customOrange">Dine</span>
+                  <span>Flow</span>
+                </NavLink>
+              </div>
+              <p className="ml-5 text-[10px] text-muted-foreground">
+                Login or create an account to start ordering your favorite
+                meals.
+              </p>
             </div>
 
-            <p className="ml-5 text-[10px] text-muted-foreground">
-              Login or create an account to start ordering your favorite meals.
-            </p>
+            <div className="text-xs font-medium md:flex gap-10 hidden">
+              <NavLink to={"/Contact"}>Contact</NavLink>
+              <NavLink to={"/about"}>About</NavLink>
+              <NavLink to={"/how-it-works"}>How it works</NavLink>
+            </div>
+
+            <div className="md:hidden block">
+              {menuOpen ? (
+                <X onClick={() => setMenuOpen(!menuOpen)} />
+              ) : (
+                <Menu onClick={() => setMenuOpen(!menuOpen)} />
+              )}
+            </div>
           </div>
         )}
-      </div>
+      </nav>
 
       {/* shadcn logout popup code snippet :  */}
 
@@ -262,6 +288,33 @@ const NavBar = () => {
           </AlertDialogContent>
         </AlertDialog>
       )}
+
+      {/* sheet opens when click on meu :  */}
+      <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+        <SheetContent>
+          <ul className="flex flex-col  gap-5 font-medium text-sm justify-center mx-auto w-[60%] h-full">
+            {customNavLinks.map((nav) => {
+              const Icon = nav.icon;
+              return (
+                <div className="flex items-center gap-2" key={nav.label}>
+                  <Icon size={15} />
+                  <NavLink
+                    onClick={() => setMenuOpen(!menuOpen)}
+                    to={`${nav.path}`}
+                  >
+                    {nav.label}
+                  </NavLink>
+                </div>
+              );
+            })}
+          </ul>
+          <SheetFooter>
+            <Button type="button" onClick={() => setMenuOpen(!menuOpen)}>
+              Save changes
+            </Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
     </>
   );
 };

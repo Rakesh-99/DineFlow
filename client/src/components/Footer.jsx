@@ -8,8 +8,9 @@ const Footer = () => {
   const { theme } = useSelector((state) => state.themeSlice);
   const isDark = theme === "dark";
   return (
-    <div className={`mt-20 border py-10  ${isDark ? 'border-zinc-700' : 'border-zinc-100'} `}>
-     
+    <div
+      className={`mt-20 border py-10  ${isDark ? "border-zinc-700" : "border-zinc-100"} `}
+    >
       <div className="grid lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1  px-5  w-fit mx-auto gap-10">
         {/* first section :  */}
         <div className="flex flex-col gap-1">
@@ -24,10 +25,10 @@ const Footer = () => {
           </p>
 
           {/* logo :  */}
-          <div className="flex gap-10 mt-7">
+          <div className="flex gap-5 mt-7">
             <Link to={`https://www.linkedin.com/in/rakeshparida99/`}>
               {" "}
-              <BsLinkedin className="text-blue-500" size={20} />
+              <BsLinkedin className="" size={20} />
             </Link>
 
             <Link to={`https://github.com/Rakesh-99/dineflow`}>
@@ -43,7 +44,7 @@ const Footer = () => {
           </h3>
           <ul className="text-muted-foreground text-xs">
             <li className="mt-5">
-              <NavLink>How it works</NavLink>
+              <NavLink to={"/how-it-works"}>How it works</NavLink>
             </li>
             <li className="mt-5">Resigiter as Restaurant</li>
             <li className="mt-5">Resgiter as Delivery agent</li>
@@ -54,7 +55,12 @@ const Footer = () => {
         <div className="">
           <div className="flex flex-col">
             <h2 className="text-customOrange font-sans font-normal">Project</h2>
-            <Link className="mt-3 text-xs text-muted-foreground">About</Link>
+            <NavLink
+              to={"/about"}
+              className="mt-3 text-xs text-muted-foreground"
+            >
+              About
+            </NavLink>
             <Link className="mt-5 text-xs text-muted-foreground">Contact</Link>
           </div>
         </div>
@@ -66,9 +72,13 @@ const Footer = () => {
               GET IN TOUCH
             </h1>
             <div className="flex flex-col">
-              <Link className="text-xs text-muted-foreground mt-2">
+              <a
+                href="mailto:rakeshkumarparida424@gmail.com"
+                className="inline-block text-xs text-muted-foreground mt-2"
+              >
                 rakeshkumarparida424@gmail.com
-              </Link>
+              </a>
+
               <Link
                 to={`https://www.linkedin.com/in/rakeshparida99/`}
                 className="text-xs text-muted-foreground mt-4"
