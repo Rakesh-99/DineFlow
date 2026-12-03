@@ -19,6 +19,7 @@ import { Button } from "./ui/button";
 import useGetShopsOfCurrentOwner from "@/hooks/useGetShopsOfCurrentOwner";
 import NoRestaurantFound from "./NoRestaurantFound";
 import { Separator } from "./ui/separator";
+import FoodAndLocation from "./FoodAndLocation";
 
 const RestaurantListings = () => {
   useGetShopsOfCurrentOwner();
@@ -166,7 +167,7 @@ const RestaurantListings = () => {
 
       {/* rendering user city based restaurant :  */}
       {userCityBasedRestaurants?.length > 0 && userData?.role === "user" && (
-         <div className="grid lg:px-0  lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-2 grid-cols-1 gap-5 sm:px-5 px-5">
+        <div className="grid lg:px-0  lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-2 grid-cols-1 gap-5 sm:px-5 px-5">
           {userCityBasedRestaurants?.map((userRestaurants, idx) => {
             return (
               <div
@@ -301,142 +302,158 @@ const RestaurantListings = () => {
 
       {/* user : fallback : falling back to sample restaurant  when city based restaunt not available  */}
       {sampleResData?.length > 0 && userData?.role === "user" && (
-       <div className="flex flex-col gap-14">
-        <h2 className="text-base md:mx-2 mx-5 md:text-2xl font-bold ">Discover best restaurants on Dineflow</h2>
-         <div className="grid lg:px-0  lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-2 grid-cols-1 gap-5 sm:px-5 px-5">
-          {sampleResData?.map((userRestaurants, idx) => {
-            return (
-              <div
-                key={idx}
-                className={`flex flex-col border   overflow-hidden rounded-lg ${isDark ? "border-zinc-700" : "border-zinc-100"}`}
-              >
-                {/* image :  */}
-                <div className="lg:h-40 lg:w-96 md:w-full w-full h-60">
-                  <img
-                    src={userRestaurants?.image?.url}
-                    alt="Restaurant image"
-                    className="w-full h-full object-cover rounded "
-                  />
-                </div>
-                {/* glance data :  */}
-                <div className="p-2">
-                  <div className="flex flex-col gap-1">
-                    <div className="flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-1">
-                        <CookingPot size={18} />
-                        {/* name :  */}
-                        <h2 className=" text-base font-semibold">
-                          {userRestaurants?.shopName}
-                        </h2>
-                      </div>
+        <div className="flex flex-col ">
+          <div className="flex lg:flex-row flex-col mb-5 gap-5 w-full  justify-between">
+            <h2 className="text-base md:mx-2 mx-5 md:text-2xl font-bold ">
+              Discover best restaurants on Dineflow
+            </h2>
+            <FoodAndLocation />
+          </div>
 
-                      <div className="flex items-center gap-1">
-                        <MapPin size={13} />
-                        <p className={`text-[10px] font-medium`}>
-                          {userRestaurants?.city}
-                        </p>
-                      </div>
-                    </div>
+          <div className="flex items-center text-sm mb-5 text-muted-foreground gap-1">
+            <span className="text-red-500/70 font-semibold">Note:</span>
+            <p>
+              You are currently exploring sample restaurants because we don't
+              have any nearby based on your current location.
+            </p>
+          </div>
 
-                    {/* item available :  */}
-                    <div>
-                      {userRestaurants?.item?.length > 0 ? (
-                        <ul className="flex gap-4">
-                          {[
-                            ...new Map(
-                              userRestaurants.item
-                                .filter((data) => data?.category?.categoryName)
-                                .map((data) => [
-                                  data.category.categoryName.toLowerCase(),
-                                  data,
-                                ]),
-                            ).values(),
-                          ].map((data, idx) => {
-                            return (
-                              <li
-                                key={data._id}
-                                className={`text-[10px]  font-medium  ${idx === 0 ? "list-none" : "list-disc"} ${isDark ? "text-gray-400" : "text-gray-500"} `}
-                              >
-                                {filterCategory(data)}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      ) : (
-                        <div className="flex  items-center gap-px">
-                          <X
-                            size={13}
-                            className="font-bold text-customOrange"
-                          />
-                          <p
-                            className={`text-[10px] ${isDark ? "text-gray-400" : "text-gray-500"} `}
-                          >
-                            No items found
+          <div className="grid lg:px-0  lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-2 grid-cols-1 gap-5 sm:px-5 px-5">
+            {sampleResData?.map((userRestaurants, idx) => {
+              return (
+                <div
+                  key={idx}
+                  className={`flex flex-col border   overflow-hidden rounded-lg ${isDark ? "border-zinc-700" : "border-zinc-100"}`}
+                >
+                  {/* image :  */}
+                  <div className="lg:h-40 lg:w-96 md:w-full w-full h-60">
+                    <img
+                      src={userRestaurants?.image?.url}
+                      alt="Restaurant image"
+                      className="w-full h-full object-cover rounded "
+                    />
+                  </div>
+                  {/* glance data :  */}
+                  <div className="p-2">
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-1">
+                          <CookingPot size={18} />
+                          {/* name :  */}
+                          <h2 className=" text-base font-semibold">
+                            {userRestaurants?.shopName}
+                          </h2>
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          <MapPin size={13} />
+                          <p className={`text-[10px] font-medium`}>
+                            {userRestaurants?.city}
                           </p>
                         </div>
-                      )}
-                    </div>
+                      </div>
 
-                    {/* address :  */}
-                    <div
-                      className={`flex text-[10px] ${isDark ? "border-gray-600 text-gray-300" : "text-gray-600"} `}
-                    >
-                      <span>{userRestaurants?.address1}</span>
-                      <span>{userRestaurants.address2}</span>
-                    </div>
-
-                    {/* is restaurant veg ?  */}
-                    <div className="">
-                      <span>
-                        {userRestaurants?.isVegRestaurant ? (
-                          <div>
-                            <LeafyGreen color="yellowgreen" />
-                            <span
-                              className={`text-[10px] ${isDark ? "border-gray-600 text-gray-300" : "text-gray-400"} `}
-                            >
-                              Pure-Veg
-                            </span>
-                          </div>
+                      {/* item available :  */}
+                      <div>
+                        {userRestaurants?.item?.length > 0 ? (
+                          <ul className="flex gap-4">
+                            {[
+                              ...new Map(
+                                userRestaurants.item
+                                  .filter(
+                                    (data) => data?.category?.categoryName,
+                                  )
+                                  .map((data) => [
+                                    data.category.categoryName.toLowerCase(),
+                                    data,
+                                  ]),
+                              ).values(),
+                            ].map((data, idx) => {
+                              return (
+                                <li
+                                  key={data._id}
+                                  className={`text-[10px]  font-medium  ${idx === 0 ? "list-none" : "list-disc"} ${isDark ? "text-gray-400" : "text-gray-500"} `}
+                                >
+                                  {filterCategory(data)}
+                                </li>
+                              );
+                            })}
+                          </ul>
                         ) : (
-                          <div className=" flex items-center  justify-between">
-                            <div
-                              className={`${isDark ? "border-gray-600 text-gray-300" : "text-gray-600"}  px-2 py-px rounded-full gap-1 border inline-flex items-center`}
+                          <div className="flex  items-center gap-px">
+                            <X
+                              size={13}
+                              className="font-bold text-customOrange"
+                            />
+                            <p
+                              className={`text-[10px] ${isDark ? "text-gray-400" : "text-gray-500"} `}
                             >
-                              <Drumstick size={12} />
-                              <span className="text-[10px]">Non-veg</span>
-                            </div>
-
-                            <div
-                              className={`${isDark ? "border-gray-600 text-gray-300" : "text-gray-600"}  text-[10px] inline-flex border px-1 py-px rounded-full items-center`}
-                            >
-                              <span>Cost for two : </span>
-                              <span>{userRestaurants?.costForTwo}</span>
-                            </div>
+                              No items found
+                            </p>
                           </div>
                         )}
-                      </span>
-                    </div>
+                      </div>
 
-                    <Button
-                      variant="outline"
-                      className={`mt-2 hover:bg-customOrange hover:text-orange-900 cursor-pointer rounded-sm text-xs ${isDark && "bg-zinc-700/50 border-zinc-600"}`}
-                    >
-                      <NavLink
-                      className={`flex gap-2 items-center`}
-                        to={`/user-restaurant-details/${userRestaurants?.shopName}/${userRestaurants?._id}`}
+                      {/* address :  */}
+                      <div
+                        className={`flex text-[10px] ${isDark ? "border-gray-600 text-gray-300" : "text-gray-600"} `}
                       >
-                        <p>Details</p>
-                        <ChevronRight className="size-3" />
-                      </NavLink>
-                    </Button>
+                        <span>{userRestaurants?.address1}</span>
+                        <span>{userRestaurants.address2}</span>
+                      </div>
+
+                      {/* is restaurant veg ?  */}
+                      <div className="">
+                        <span>
+                          {userRestaurants?.isVegRestaurant ? (
+                            <div>
+                              <LeafyGreen color="yellowgreen" />
+                              <span
+                                className={`text-[10px] ${isDark ? "border-gray-600 text-gray-300" : "text-gray-400"} `}
+                              >
+                                Pure-Veg
+                              </span>
+                            </div>
+                          ) : (
+                            <div className=" flex items-center  justify-between">
+                              <div
+                                className={`${isDark ? "border-gray-600 text-gray-300" : "text-gray-600"}  px-2 py-px rounded-full gap-1 border inline-flex items-center`}
+                              >
+                                <Drumstick size={12} />
+                                <span className="text-[10px]">Non-veg</span>
+                              </div>
+
+                              <div
+                                className={`${isDark ? "border-gray-600 text-gray-300" : "text-gray-600"}  text-[10px] inline-flex border px-1 py-px rounded-full items-center`}
+                              >
+                                <span>Cost for two : </span>
+                                <span>{userRestaurants?.costForTwo}</span>
+                              </div>
+                            </div>
+                          )}
+                        </span>
+                      </div>
+
+                      <Button
+                        variant="outline"
+                        className={`mt-2 hover:bg-customOrange hover:text-orange-900 cursor-pointer rounded-sm text-xs ${isDark && "bg-zinc-700/50 border-zinc-600"}`}
+                      >
+                        <NavLink
+                          className={`flex gap-2 items-center`}
+                          to={`/user-restaurant-details/${userRestaurants?.shopName}/${userRestaurants?._id}`}
+                        >
+                          <p>Details</p>
+                          <ChevronRight className="size-3" />
+                        </NavLink>
+                      </Button>
+                    </div>
                   </div>
+                  {/* name :  */}
                 </div>
-                {/* name :  */}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-       </div>
       )}
     </>
   );

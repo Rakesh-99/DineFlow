@@ -54,14 +54,7 @@ const RestaurantNotFound = () => {
   return (
     <div className="">
       {isDummyBtnClicked ? (
-        <div className="flex flex-col gap-5 mt-20 ">
-          <div className="flex lg:items-center items-start px-5 justify-center text-muted-foreground text-xs gap-1 lg:flex-row md:flex-row sm:flex-col flex-col">
-            <span className="text-red-500 font-semibold">Note :</span>
-            <p>
-              You are currently you are exploring sample restaurants, cuzz we
-              dont have nearby restaurants based on your current location!
-            </p>
-          </div>
+        <div className="flex flex-col gap-5 mt-5 ">
           <div className="flex flex-col lg:gap-20 md:gap-16 gap-10">
             <CategorySlider />
             <RestaurantListings />

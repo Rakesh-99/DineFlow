@@ -30,20 +30,20 @@ const FoodAndLocation = () => {
 
   return (
     <>
-      <div className="mt-20 w-full">
+      <div className="px-5">
         {userData?.role === "user" && (
           <>
-            <div className="flex  lg:flex-row md:flex-row sm:flex-row  flex-col gap-5 px-5 lg:mx-0  rounded-xs justify-between w-full ">
+            <div className="flex gap-2 lg:gap-5 lg:flex-row flex-col">
               {/* City location :  */}
               <div
-                className={`py-2 ${theme === "dark" ? "border-zinc-600" : "border-zinc-200"} border px-5  rounded-full pl-5  flex items-center gap-2`}
+                className={`flex items-center gap-2 `}
               >
                 <MapPin color="#F54927" className="lg:size-7 size-4!" />
                 <input
                   type="text"
                   disabled
                   value={userAddress?.address2}
-                  className={`cursor-not-allowed text-xs lg:w-90 w-full ${isDark ? 'text-zinc-400' : 'text-zinc-500'} `}
+                  className={` text-sm w-60 ${isDark ? 'text-zinc-400' : 'text-zinc-500'} `}
                 />
               </div>
 
@@ -51,7 +51,7 @@ const FoodAndLocation = () => {
               <div className="">
                 {userCityBasedRestaurants || sampleRestaurants?.sampleResData ? (
                   <div
-                    className={` border py-1.5 px-5 md:px-0 rounded-full flex relative  items-center ${theme === "dark" ? "border-zinc-600" : "border-zinc-200"}`}
+                    className={` border py-2 px-5 md:px-0 rounded-md flex relative  items-center ${theme === "dark" ? "border-zinc-600" : "border-zinc-200"}`}
                   >
                     <Search
                       color="gray"
@@ -63,7 +63,7 @@ const FoodAndLocation = () => {
                       value={searchFoodData}
                       onChange={inputFoodDataHandler}
                       placeholder="Search food, restaurants .."
-                      className="  text-sm  w-full outline-none ml-7 md:ml-12 rounded-md  lg:w-90 "
+                      className="  text-sm  w-full outline-none ml-7 md:ml-12 rounded-md  lg:w-60 "
                     />
                   </div>
                 ) : (

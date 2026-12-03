@@ -24,11 +24,6 @@ const Home = () => {
         {/* hero content component :  */}
         <HeroContents />
 
-
-        {/* search food and location component :  */}
-        <FoodAndLocation />
-
-
         {/* Category Slider component :  */}
 
         {
