@@ -1,12 +1,12 @@
 import { MapPin, Search } from "lucide-react";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
 
 const FoodAndLocation = () => {
   const [isShowSearchBar, setIsShowSearchBar] = useState(false);
   const [searchFoodData, setSearchFoodData] = useState("");
   const { theme } = useSelector((state) => state.themeSlice);
-  const isDark = theme === 'dark' ;
+  const isDark = theme === "dark";
   const { userAddress, userData } = useSelector(
     (state) => state.currentuserSlice,
   );
@@ -17,15 +17,16 @@ const FoodAndLocation = () => {
     (state) => state.currentOwnerRestaurants,
   );
 
-  console.log({
-    "city res" : userCityBasedRestaurants,
-    "sample" : sampleRestaurants
-  });
-
-
   const inputFoodDataHandler = (e) => {
     const { value } = e.target;
     setSearchFoodData(value);
+  };
+
+  const formatAddress = (address) => {
+    const { street, city, state } = address;
+
+    const data = street + "," + city + "," + state;
+    return data;
   };
 
   return (
@@ -35,21 +36,20 @@ const FoodAndLocation = () => {
           <>
             <div className="flex gap-2 lg:gap-5 lg:flex-row flex-col">
               {/* City location :  */}
-              <div
-                className={`flex items-center gap-2 `}
-              >
+              <div className={`flex items-center gap-2 `}>
                 <MapPin color="#F54927" className="lg:size-7 size-4!" />
                 <input
                   type="text"
                   disabled
-                  value={userAddress?.address2}
-                  className={` text-sm w-60 ${isDark ? 'text-zinc-400' : 'text-zinc-500'} `}
+                  value={formatAddress(userAddress)}
+                  className={` text-sm w-60 ${isDark ? "text-zinc-400" : "text-zinc-500"} `}
                 />
               </div>
 
               {/* Search food and restaurants :  */}
               <div className="">
-                {userCityBasedRestaurants || sampleRestaurants?.sampleResData ? (
+                {userCityBasedRestaurants ||
+                sampleRestaurants?.sampleResData ? (
                   <div
                     className={` border py-2 px-5 md:px-0 rounded-md flex relative  items-center ${theme === "dark" ? "border-zinc-600" : "border-zinc-200"}`}
                   >
