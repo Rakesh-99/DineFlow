@@ -43,7 +43,7 @@ const MenuItems = ({ restaurantData }) => {
 
 
     const getCategoryName = (categoryId) => {
-        const found = categories.find((cat) => cat._id === categoryId);
+        const found = categories?.find((cat) => cat._id === categoryId);
         return found ? found.categoryName : "Uncategorized";
     };
 
@@ -149,7 +149,7 @@ const MenuItems = ({ restaurantData }) => {
 
 
 
-        // // preparing the form data : 
+        // // preparing the form data :
         let formData = new FormData();
         formData.append("name", name);
         formData.append("foodType", foodType);
@@ -161,7 +161,7 @@ const MenuItems = ({ restaurantData }) => {
         console.log(formData);
 
 
-        // // api call : 
+        // // api call :
         try {
             setLoading(true);
             const { data } = await axios.post(`${URL}/add-item/${id}`, formData, { withCredentials: true });
@@ -231,7 +231,7 @@ const MenuItems = ({ restaurantData }) => {
         }
     }
 
-    // for category  : 
+    // for category  :
 
     const categoryInputHandler = (e) => {
         const { value, name } = e.target;
@@ -259,7 +259,7 @@ const MenuItems = ({ restaurantData }) => {
             return;
         }
 
-        // preparing a form Data from cat : 
+        // preparing a form Data from cat :
         const formData = new FormData();
         formData.append("categoryName", categoryName);
         formData.append("image", image)
@@ -577,7 +577,7 @@ const MenuItems = ({ restaurantData }) => {
 
                 {/* table data :  */}
                 <Table className={`mt-10`}>
-                    <TableCaption>{restaurantData?.item.length < 1 ? "No item found" : `${restaurantData?.item.length} items found`} </TableCaption>
+                    <TableCaption>{restaurantData?.item?.length < 1 ? "No item found" : `${restaurantData?.item?.length} items found`} </TableCaption>
                     <TableHeader>
                         <TableRow className={` transition-all duration-200 ${theme === "dark" && "hover:bg-zinc-700 border-zinc-700"}`}>
                             <TableHead className={`w-[100px] ${theme === "dark" ? "text-zinc-300" : "text-zinc-700"}`}>Item Name</TableHead>
@@ -746,7 +746,7 @@ const MenuItems = ({ restaurantData }) => {
                                                                     <SelectContent className={` ${theme === "dark" ? "bg-zinc-700 text-zinc-300" : "bg-zinc-100 text-zinc-700"}`}>
                                                                         <SelectGroup>
                                                                             <SelectLabel className={` ${theme === "dark" ? " text-zinc-100" : " text-zinc-800"}`}>Select Type</SelectLabel>
-                                                                            {categories.length > 0 && categories.map((category) => (
+                                                                            {categories?.length > 0 && categories.map((category) => (
                                                                                 <SelectItem className={`transition-all duration-75 ${theme === "dark" ? "hover:bg-zinc-500!" : "hover:bg-zinc-200! "}`} key={category?._id} value={category._id}>
                                                                                     {category.categoryName}
                                                                                 </SelectItem>
