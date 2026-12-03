@@ -10,8 +10,8 @@ const ProtectedRoutes = ({ children }) => {
     return <Navigate to="/account" replace />;
   }
 
-  if(userData.role !== "user") { 
-    return <Navigate to={'/dashboard'} replace />
+  if(userData.role !== "user") {
+    return <Navigate to={'/overview'} replace />
   }
 
   return children;
