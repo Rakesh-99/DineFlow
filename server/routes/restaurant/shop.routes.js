@@ -1,9 +1,8 @@
-import express from 'express'; 
-import { createShop, getOwnerRestaurantByID, fetchOwnerRestaurants, deleteRestaurant, getRestaurantBasedOnLocation, getAllRestaurants } from '../../controllers/shop.controller.js';
-const shopRoutes = express.Router() ; 
+import express from 'express';
+import { createShop, updateShop,getOwnerRestaurantByID, fetchOwnerRestaurants, deleteRestaurant, getRestaurantBasedOnLocation, getAllRestaurants } from '../../controllers/shop.controller.ts';
+const shopRoutes = express.Router() ;
 import multerFileUpload from '../../middlewares/multerFileupload.middleware.js';
 import isUserAuthenticated from '../../middlewares/auth.middleware.js';
-import { updateShop } from '../../controllers/shop.controller.js';
 import isRestaurantOwner from '../../middlewares/isRestaurantOwner.js';
 
 
@@ -18,4 +17,4 @@ shopRoutes.post(`/create-shop`,isUserAuthenticated, multerFileUpload.single('ima
           .get('/get-all-restaurants', isUserAuthenticated, getAllRestaurants)
 
 
-export default shopRoutes; 
+export default shopRoutes;

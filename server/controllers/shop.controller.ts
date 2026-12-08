@@ -1,3 +1,4 @@
+import {type Response, type Request , type NextFunction} from "express"
 import expressAsyncHandler from "express-async-handler";
 import ErrorHandler from "../utils/ErrorHandler.js";
 import shopModel from "../models/shop.model.js";
@@ -11,7 +12,7 @@ import itemModel from "../models/item.model.js";
 
 // get all restaurants in case the restaunts not found based on current location :
 
-export const getAllRestaurants = expressAsyncHandler(async (req, res, next) => {
+export const getAllRestaurants = expressAsyncHandler(async (req : Request, res: Response, next : NextFunction) : Promise<void> => {
 
     const shop = await shopModel.find().populate([{path : "owner"}, {path : "item" , populate : {path : "category"}}])
 
@@ -19,7 +20,7 @@ export const getAllRestaurants = expressAsyncHandler(async (req, res, next) => {
         return next(new ErrorHandler(404, "No restaurants found!"));
     };
 
-    return res.status(200).json({
+    res.status(200).json({
         success : true,
         message : 'Restaurants have been fetched',
         data : shop
@@ -27,7 +28,7 @@ export const getAllRestaurants = expressAsyncHandler(async (req, res, next) => {
 })
 
 // Fetch shop from the user POV. Because user can see all the restaurants from all the restaurant owners :
-export const getRestaurantBasedOnLocation = expressAsyncHandler(async(req, res, next) => {
+export const getRestaurantBasedOnLocation = expressAsyncHandler(async(req : Request, res : Response, next: NextFunction): Promise<void> => {
     const {city} = req.query;
     console.log(city);
 
@@ -39,7 +40,7 @@ export const getRestaurantBasedOnLocation = expressAsyncHandler(async(req, res, 
         return next(new ErrorHandler(404, "We'r not there yet!"));
     }
 
-    return res.status(200).json({
+    res.status(200).json({
         success : true,
         message : `Restaurants have been fetched`,
         data : getRestaurants
@@ -47,7 +48,7 @@ export const getRestaurantBasedOnLocation = expressAsyncHandler(async(req, res, 
 });
 
 // Fetch restaurants list according to owner only :
-export const fetchOwnerRestaurants = expressAsyncHandler(async(req, res, next) => {
+export const fetchOwnerRestaurants = expressAsyncHandler(async(req : Request, res : Response, next : NextFunction) :Promise<void> => {
     const userId = req.userId ;
 
     const getRestaurants = await shopModel.find({owner : userId}).sort({createdAt: -1}).populate({path:"owner", select:"-password -otp -otpExpiration"}).populate("item");
@@ -56,7 +57,7 @@ export const fetchOwnerRestaurants = expressAsyncHandler(async(req, res, next) =
         return next(new ErrorHandler(404, 'No restaurant found, Please create one!'));
     };
 
-    return res.status(200).json( {
+    res.status(200).json( {
         success : true ,
         message : `Restaurants have been fetched`,
         data : getRestaurants
@@ -64,7 +65,7 @@ export const fetchOwnerRestaurants = expressAsyncHandler(async(req, res, next) =
 })
 
 // Create Shop :
-export const createShop = expressAsyncHandler(async(req, res, next)=> {
+export const createShop = expressAsyncHandler(async(req : Request, res : Response, next : NextFunction) : Promise<void> => {
 
     const {shopName, city, state, address1,address2,street, description, status, costForTwo, budgetFriendly, isVegRestaurant, shopContact} = req.body;
 
@@ -99,16 +100,16 @@ export const createShop = expressAsyncHandler(async(req, res, next)=> {
         isVegRestaurant,
         budgetFriendly,
         image : {
-            url : cloudinaryImgURL.url,
-            public_id : cloudinaryImgURL.public_id,
-            resources_type: cloudinaryImgURL.resource_type
+            url : cloudinaryImgURL?.url,
+            public_id : cloudinaryImgURL?.public_id,
+            resources_type: cloudinaryImgURL?.resource_type
         },
         owner : user._id
     });
 
     await shop.save() ;
 
-    return res.status(201).json({
+     res.status(201).json({
         success : true,
         message : `New shop has been created`,
         shop
@@ -116,7 +117,7 @@ export const createShop = expressAsyncHandler(async(req, res, next)=> {
 });
 
 // edit shop controller :
-export const updateShop = expressAsyncHandler(async(req, res, next)=> {
+export const updateShop = expressAsyncHandler(async(req : Request, res : Response, next : NextFunction) : Promise<void>=> {
 
     const { shopName , address1, address2, street, city, state, description, status, costForTwo, budgetFriendly,shopContact} = req.body ;
 
@@ -167,7 +168,7 @@ export const updateShop = expressAsyncHandler(async(req, res, next)=> {
         return next(new ErrorHandler(401, `Either the requested shop does't exist or you are unauthorized`))
     }
 
-    return res.status(201).json({
+    res.status(201).json({
         success : true,
         message : `Shop has been updated`,
         data : shop
@@ -175,7 +176,7 @@ export const updateShop = expressAsyncHandler(async(req, res, next)=> {
 });
 
 
-export const getOwnerRestaurantByID = expressAsyncHandler(async(req, res, next) => {
+export const getOwnerRestaurantByID = expressAsyncHandler(async(req : Request, res : Response, next : NextFunction) :Promise<void> => {
     const {shopId} = req.params;
 
     if(!mongoose.Types.ObjectId.isValid(shopId)){
@@ -188,7 +189,7 @@ export const getOwnerRestaurantByID = expressAsyncHandler(async(req, res, next) 
     if(!shop) {
         return next(new ErrorHandler(404, 'Shop not found!'))
     };
-    return res.status(200).json({
+    res.status(200).json({
         success : true,
         message : 'Restaurant has been fetched',
         data : shop
