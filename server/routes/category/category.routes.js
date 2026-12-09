@@ -1,6 +1,6 @@
 import express from 'express'; 
 import { createCategory, deleteCategory, getCategoriesForUser, getCategoryForRestaurantOwner } from '../../controllers/category.controller.js';
-import isUserAuthenticated from '../../middlewares/auth.middleware.js';
+import isUserAuthenticated from '../../middlewares/auth.middleware.ts';
 import isRestaurantOwner from '../../middlewares/isRestaurantOwner.js';
 import multerFileUpload from '../../middlewares/multerFileupload.middleware.js';
 const categoryRoutes = express.Router(); 

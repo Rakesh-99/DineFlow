@@ -3,21 +3,17 @@ import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
 dotenv.config();
 
-type TokenPayload = {
-    userId: string;
-};
 
-type GenerateToken = (userId: string, res: Response) => Promise<void>;
 
-const generateToken: GenerateToken = async (userId: string, res: Response): Promise<void> => {
+
+const generateToken = async (userId: string, res: Response): Promise<void> => {
     try {
         const jwtSecret: jwt.Secret | undefined = process.env.JWT_TOKEN;
         if (!jwtSecret) {
-            throw new Error('JWT_TOKEN is not configured');
+            throw new Error('JWT_TOKEN is not found in the environment variables.');
         }
 
-        const payload: TokenPayload = { userId };
-        const token: string = jwt.sign(payload, jwtSecret, { expiresIn: '7d' });
+        const token: string = jwt.sign({ userId }, jwtSecret, { expiresIn: '7d' });
 
         res.cookie('token', token, {
             maxAge: 60 * 60 * 1000,

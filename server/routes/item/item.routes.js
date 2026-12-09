@@ -1,6 +1,6 @@
 import express from 'express'; 
 import {  createItem, deleteItemById, getAllItems, updateItem  } from '../../controllers/item.controller.js';
-import isUserAuthenticated from '../../middlewares/auth.middleware.js';
+import isUserAuthenticated from '../../middlewares/auth.middleware.ts';
 import multerFileUpload from '../../middlewares/multerFileupload.middleware.js';
 import isRestaurantOwner from '../../middlewares/isRestaurantOwner.js';
 const itemRoutes = express.Router() ; 

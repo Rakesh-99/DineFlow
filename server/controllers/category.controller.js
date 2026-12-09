@@ -1,6 +1,6 @@
 import expressAsyncHandler from "express-async-handler";
-import ErrorHandler from "../utils/ErrorHandler.js";
-import { uploadOnCloudinary } from "../utils/cloudinary.js";
+import ErrorHandler from "../utils/ErrorHandler.ts";
+import { uploadOnCloudinary } from "../utils/cloudinary.ts";
 import userModel from "../models/user.model.js";
 import categoryModel from "../models/category.model.js";
 import mongoose, { mongo } from "mongoose";

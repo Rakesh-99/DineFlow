@@ -1,6 +1,6 @@
 import asyncHandler from 'express-async-handler';
 import userModel from '../models/user.model.js';
-import ErrorHandler from '../utils/ErrorHandler.js';
+import ErrorHandler from '../utils/ErrorHandler.ts';
 import bcrypt from 'bcrypt';
 import { sendOTP } from '../utils/sendMail.js';
 import crypto from 'crypto';

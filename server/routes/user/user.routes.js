@@ -1,5 +1,5 @@
 import express from 'express';
-import isUserAuthenticated from '../../middlewares/auth.middleware.js';
+import isUserAuthenticated from '../../middlewares/auth.middleware.ts';
 import { deleteAccount, getCurrentUser, updateUser, updateUserPassword } from '../../controllers/user.controller.js';
 const userRoutes = express.Router() ;
 

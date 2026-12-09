@@ -2,7 +2,7 @@ import express from 'express';
 import { createShop, updateShop,getOwnerRestaurantByID, fetchOwnerRestaurants, deleteRestaurant, getRestaurantBasedOnLocation, getAllRestaurants } from '../../controllers/shop.controller.ts';
 const shopRoutes = express.Router() ;
 import multerFileUpload from '../../middlewares/multerFileupload.middleware.js';
-import isUserAuthenticated from '../../middlewares/auth.middleware.js';
+import isUserAuthenticated from '../../middlewares/auth.middleware.ts';
 import isRestaurantOwner from '../../middlewares/isRestaurantOwner.js';
 
 

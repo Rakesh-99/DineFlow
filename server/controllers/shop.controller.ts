@@ -1,13 +1,14 @@
-import {type Response, type Request , type NextFunction} from "express"
+import type {Response,Request,NextFunction} from "express"
+import type {Multer} from 'multer';
 import expressAsyncHandler from "express-async-handler";
-import ErrorHandler from "../utils/ErrorHandler.js";
+import ErrorHandler from "../utils/ErrorHandler.ts";
 import shopModel from "../models/shop.model.js";
 import userModel from "../models/user.model.js";
-import {uploadOnCloudinary, deleteAssestFromCloudinary} from '../utils/cloudinary.js';
+import {uploadOnCloudinary, deleteAssestFromCloudinary} from '../utils/cloudinary.ts';
 import mongoose, { Mongoose, Schema } from "mongoose";
 import itemModel from "../models/item.model.js";
-
-
+import type { updateShopDataType} from "../types/ShopType.js";
+import type { cloudinaryImageType } from "../types/cloudinaryTypes.js";
 
 
 // get all restaurants in case the restaunts not found based on current location :
@@ -29,8 +30,8 @@ export const getAllRestaurants = expressAsyncHandler(async (req : Request, res: 
 
 // Fetch shop from the user POV. Because user can see all the restaurants from all the restaurant owners :
 export const getRestaurantBasedOnLocation = expressAsyncHandler(async(req : Request, res : Response, next: NextFunction): Promise<void> => {
-    const {city} = req.query;
-    console.log(city);
+    const {city} : {city? : string} = req.query
+
 
     const getRestaurants = await shopModel.find({
         city : {$regex : `${city}`, $options : "i" }
@@ -49,7 +50,7 @@ export const getRestaurantBasedOnLocation = expressAsyncHandler(async(req : Requ
 
 // Fetch restaurants list according to owner only :
 export const fetchOwnerRestaurants = expressAsyncHandler(async(req : Request, res : Response, next : NextFunction) :Promise<void> => {
-    const userId = req.userId ;
+    const userId : string = req.userId ;
 
     const getRestaurants = await shopModel.find({owner : userId}).sort({createdAt: -1}).populate({path:"owner", select:"-password -otp -otpExpiration"}).populate("item");
 
@@ -69,9 +70,9 @@ export const createShop = expressAsyncHandler(async(req : Request, res : Respons
 
     const {shopName, city, state, address1,address2,street, description, status, costForTwo, budgetFriendly, isVegRestaurant, shopContact} = req.body;
 
-    const userId = req.userId ;
+    const userId : string = req.userId ;
 
-    const image = req.file ;
+    const image : Express.Multer.File | undefined = req.file ;
 
     if(!shopName || !city || !state || !address1 || !image || !description || !status || !costForTwo || !budgetFriendly || !shopContact) {
         return next(new ErrorHandler(400, 'All fields are required!'));
@@ -121,43 +122,56 @@ export const updateShop = expressAsyncHandler(async(req : Request, res : Respons
 
     const { shopName , address1, address2, street, city, state, description, status, costForTwo, budgetFriendly,shopContact} = req.body ;
 
-    const userId = req.userId;
-    const {shopId} = req.params;
+    const userId : string = req.userId;
+    const {shopId} : {shopId : string} = req.params;
 
     if(!mongoose.Types.ObjectId.isValid(shopId)){
         return next(new ErrorHandler(400, 'Invalid Shop id!'))
     }
     const file = req.file;
-    let cloudinaryImgURL ;
+    let cloudinaryImgURL : cloudinaryImageType | null = null;
 
     if(file) {
         cloudinaryImgURL = await uploadOnCloudinary(file.path);
     }
     const user = await userModel.findById(userId);
 
+    if(!user) {
+        return next(new ErrorHandler(404, 'User not found!'));
+    }
+
     if(user.role !== 'restaurantOwner') {
         return next(new ErrorHandler(401, 'Your are not authorzied to update the restaurant!'));
     }
 
-    const updatedData = {} ;
-    if(shopName) updatedData.shopName = shopName;
-    if(address1) updatedData.address1 = address1;
-    if(address2 !== undefined) updatedData.address2 = address2;
-    if(street !== undefined) updatedData.street = street;
-    if(description) updatedData.description = description;
-    if(city) updatedData.city = city;
-    if(state) updatedData.state = state;
-    if(costForTwo) updatedData.costForTwo = costForTwo;
-    if(budgetFriendly !== undefined) updatedData.budgetFriendly = budgetFriendly;
-    if(shopContact) updatedData.shopContact = shopContact;
-    if(file) updatedData.image = {
-        "url" : cloudinaryImgURL.url,
-        "resource_type" : cloudinaryImgURL.resource_type,
-        "public_id" : cloudinaryImgURL.public_id
-    }
-    if(description) updatedData.description = description;
-    if(status) updatedData.status = status
+    const updatedData : Partial<updateShopDataType> = {} ;
+    if (shopName) updatedData.shopName = shopName;
+    if (address1) updatedData.address1 = address1;
+    if (address2 !== undefined) updatedData.address2 = address2;
+    if (street !== undefined) updatedData.street = street;
+    if (description) updatedData.description = description;
+    if (city) updatedData.city = city;
+    if (state) updatedData.state = state;
 
+    if (costForTwo !== undefined) {
+        updatedData.costForTwo = costForTwo;
+    }
+
+    if (budgetFriendly !== undefined) {
+        updatedData.budgetFriendly = budgetFriendly;
+    }
+
+    if (shopContact) updatedData.shopContact = shopContact;
+
+    if (status) updatedData.status = status;
+
+    if (file && cloudinaryImgURL) {
+        updatedData.image = {
+            url: cloudinaryImgURL.url,
+            resource_type: cloudinaryImgURL.resource_type,
+            public_id: cloudinaryImgURL.public_id
+        };
+    }
     const shop = await shopModel.findOneAndUpdate(
         {_id: shopId, owner : user._id},
         {$set : updatedData},
@@ -198,8 +212,8 @@ export const getOwnerRestaurantByID = expressAsyncHandler(async(req : Request, r
 
 
 // delete shop along with its menus  :
-export const deleteRestaurant = expressAsyncHandler(async(req, res, next) => {
-    const userId = req.userId;
+export const deleteRestaurant = expressAsyncHandler(async(req : Request, res : Response, next : NextFunction) : Promise<void> => {
+    const userId : string = req.userId;
     const {shopId} = req.params;
 
     if(!mongoose.Types.ObjectId.isValid(shopId)){

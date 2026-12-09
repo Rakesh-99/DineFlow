@@ -1,5 +1,5 @@
 import asyncErrorHandler from "express-async-handler";
-import ErrorHandler from "../utils/ErrorHandler.js";
+import ErrorHandler from "../utils/ErrorHandler.ts";
 import userModel from "../models/user.model.js";
 import expressAsyncHandler from "express-async-handler";
 import bcrypt from "bcrypt";

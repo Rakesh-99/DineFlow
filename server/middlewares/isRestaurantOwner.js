@@ -1,5 +1,5 @@
 import userModel from "../models/user.model.js";
-import ErrorHandler from "../utils/ErrorHandler.js";
+import ErrorHandler from "../utils/ErrorHandler.ts";
 
 const isRestaurantOwner = async( req, res, next) =>  { 
 

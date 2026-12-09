@@ -5,7 +5,7 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 8050;
 import connectToDB from "./db/database.js";
-import globalErrorHandler from "./middlewares/globalErrorHandler.js";
+import globalErrorHandler from "./middlewares/globalErrorHandler.ts";
 import authRoutes from "./routes/auth/auth.routes.js";
 import userRoutes from "./routes/user/user.routes.js";
 import cookieParser from "cookie-parser";

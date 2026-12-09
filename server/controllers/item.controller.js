@@ -1,7 +1,7 @@
 import expressAsyncHandler from "express-async-handler";
-import ErrorHandler from "../utils/ErrorHandler.js";
+import ErrorHandler from "../utils/ErrorHandler.ts";
 import itemModel from "../models/item.model.js";
-import {uploadOnCloudinary, deleteAssestFromCloudinary} from '../utils/cloudinary.js';
+import {uploadOnCloudinary, deleteAssestFromCloudinary} from '../utils/cloudinary.ts';
 import shopModel from "../models/shop.model.js";
 import userModel from "../models/user.model.js";
 import mongoose from "mongoose";
