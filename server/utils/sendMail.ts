@@ -1,4 +1,4 @@
-import transport from "../configs/nodemailer.config.js";
+import transport from "../configs/nodemailer.config.ts";
 import dotenv from "dotenv";
 dotenv.config();
 

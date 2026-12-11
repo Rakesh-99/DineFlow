@@ -2,7 +2,7 @@ import asyncHandler from 'express-async-handler';
 import userModel from '../models/user.model.js';
 import ErrorHandler from '../utils/ErrorHandler.ts';
 import bcrypt from 'bcrypt';
-import { sendOTP } from '../utils/sendMail.js';
+import { sendOTP } from '../utils/sendMail.ts';
 import crypto from 'crypto';
 import generateToken from '../utils/token.ts';
 
